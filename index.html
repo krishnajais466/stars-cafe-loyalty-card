@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loyalty Card Manager, Star's Cafe</title>
+<meta name="description" content="Staff and owner tool for Star's Cafe loyalty cards. Add cards, track stamps, and send WhatsApp reminders to customers.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Star's Cafe</h1>
+    <p class="subtitle">Loyalty Card Manager</p>
+    <button id="signOutBtn" class="btn small hidden" type="button">Sign out</button>
+  </div>
+</header>
+<main class="wrap">
+  <div id="setupMsg" class="notice hidden"></div>
+
+  <section id="signinSection" class="card">
+    <h2>Sign in</h2>
+    <p>Staff and owner only. Sign in to see customer cards.</p>
+    <form id="signinForm">
+      <label for="loginName">Login name</label>
+      <input id="loginName" type="text" autocomplete="username" required>
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password" autocomplete="current-password" required>
+      <p id="signinError" class="error hidden"></p>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+    <p class="muted">Or</p>
+    <button id="googleSigninBtn" class="btn secondary" type="button">Sign in with Google</button>
+    <p class="muted">Google sign-in checks your Google email automatically. Only owner and staff emails can open the platform.</p>
+  </section>
+
+  <div id="appSection" class="hidden">
+    <section class="card">
+      <h2>Needs a reminder</h2>
+      <p id="reminderEmpty" class="muted">No reminders today.</p>
+      <ul id="reminderList" class="reminders"></ul>
+    </section>
+
+    <section class="card">
+      <h2 id="formTitle">Add a loyalty card</h2>
+      <form id="cardForm">
+        <label for="custName">Customer name</label>
+        <input id="custName" type="text" autocomplete="off" required>
+        <label for="custPhone">Phone number</label>
+        <input id="custPhone" type="tel" autocomplete="off" required>
+        <label for="cardDate">Date the card was given</label>
+        <input id="cardDate" type="date" required>
+        <span class="label">Stamps</span>
+        <div id="stampPicker" class="slots" role="group" aria-label="Stamps"></div>
+        <label class="consent">
+          <input id="consentBox" type="checkbox">
+          <span>The customer agrees their name and phone number are stored only for the loyalty card and reminders.</span>
+        </label>
+        <p id="formMsg" class="hidden"></p>
+        <button class="btn" type="submit" id="saveBtn">Save card</button>
+        <button class="btn secondary hidden" type="button" id="cancelEditBtn">Cancel edit</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>All cards</h2>
+      <label for="searchInput">Search by name or phone</label>
+      <input id="searchInput" type="search" autocomplete="off">
+      <p id="cardsEmpty" class="muted">No cards yet. Add the first card above.</p>
+      <ul id="cardList" class="cards"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Closed cards</h2>
+      <p id="closedEmpty" class="muted">No closed cards.</p>
+      <ul id="closedList" class="cards"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Privacy note</h2>
+      <p>We store only the customer name, phone number, card date and stamps. This is used only for the loyalty card and reminders. We never share customer details with anyone. A customer can ask us any time to delete their card.</p>
+    </section>
+  </div>
+</main>
+<footer class="wrap">
+  <p>Star's Cafe, Nalasopara East. Call <a href="tel:+919326222019">9326222019</a>. Email <a href="mailto:starscafe424@gmail.com">starscafe424@gmail.com</a>.</p>
+  <p><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms and Conditions</a></p>
+  <p>Copyright 2026 Krishna Jaiswal. All rights reserved.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
