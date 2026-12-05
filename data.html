@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card data, Star's Cafe Loyalty Card Manager</title>
+<meta name="description" content="All Star's Cafe loyalty cards in a table.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Star's Cafe</h1>
+    <p class="subtitle">Loyalty Card Manager</p>
+    <button id="signOutBtn" class="btn small hidden" type="button">Sign out</button>
+  </div>
+</header>
+<main class="wrap">
+  <div id="setupMsg" class="notice hidden"></div>
+  <div id="signinMsg" class="notice hidden">Please <a href="index.html">sign in</a> first to see the card data.</div>
+
+  <div id="dataSection" class="hidden">
+    <section class="card">
+      <h2>All card data</h2>
+      <p><a href="index.html">Back to cards</a></p>
+      <label for="searchInput">Search by name or phone</label>
+      <input id="searchInput" type="search" autocomplete="off">
+      <p id="countText" class="muted"></p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>Customer</th><th>Phone</th><th>Card given</th><th>Expires</th><th>Stamps</th><th>Status</th></tr>
+          </thead>
+          <tbody id="dataBody"></tbody>
+        </table>
+      </div>
+      <p id="dataEmpty" class="muted hidden">No cards yet.</p>
+    </section>
+  </div>
+</main>
+<footer class="wrap">
+  <p>Star's Cafe, Nalasopara East. Call <a href="tel:+919326222019">9326222019</a>. Email <a href="mailto:starscafe424@gmail.com">starscafe424@gmail.com</a>.</p>
+  <p><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms and Conditions</a></p>
+  <p>Copyright 2026 Krishna Jaiswal. All rights reserved.</p>
+</footer>
+<script src="data.js"></script>
+</body>
+</html>

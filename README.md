@@ -18,6 +18,7 @@ A staff and owner only tool for Star's Cafe, Nalasopara East. It tracks paper lo
 - At 5 stamps, mark the free drink claimed. Claiming starts a new card, with stamps reset to 0 and the card date set to today.
 - A Needs a reminder list at the top: cards expiring within 7 days, cards with 4 stamps, cards with 5 stamps, and expired cards. Each row has one message written for that card's situation, a WhatsApp button that opens WhatsApp with the message ready to send, and a one tap Call button.
 - Every card has its own message box under its buttons. The box starts with the message for that card. Change the text and tap Send on WhatsApp to use your own message. The message is saved for that card.
+- A separate Data page (data.html) shows all cards in a table: customer, phone, card given, expiry, stamps, status. It has search and a card count, and it is also sign-in only.
 - Search cards by name or phone. Edit, delete, or close any card.
 - A short privacy note sits at the bottom of the page.
 

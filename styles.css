@@ -219,6 +219,29 @@ ul.reminders {
   background: #9b1c1c;
 }
 
+.tablewrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  margin: 8px 0;
+}
+
+th, td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid #e5d5bd;
+  white-space: nowrap;
+}
+
+th {
+  background: #faf3e7;
+  color: #5d3a1a;
+}
+
 footer {
   padding: 24px 0 32px;
   color: #7a6a58;
