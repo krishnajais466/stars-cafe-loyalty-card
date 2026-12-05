@@ -55,6 +55,41 @@
   var editingId = null;
   var formStamps = 0;
   var unsubscribe = null;
+  var settingsUnsub = null;
+  var reminderDays = 7;
+
+  function showDaysMsg(text, isError) {
+    var daysMsg = $("daysMsg");
+    daysMsg.textContent = text;
+    daysMsg.className = isError ? "error" : "ok";
+    daysMsg.classList.remove("hidden");
+  }
+
+  function startSettings() {
+    if (settingsUnsub) { settingsUnsub(); }
+    settingsUnsub = db.collection("settings").doc("reminders").onSnapshot(function (doc) {
+      if (doc.exists && doc.data().daysBefore) {
+        reminderDays = doc.data().daysBefore;
+        $("reminderDays").value = reminderDays;
+        renderAll();
+      }
+    }, function () {});
+  }
+
+  $("saveDaysBtn").addEventListener("click", function () {
+    var n = parseInt($("reminderDays").value, 10);
+    if (!n || n < 1 || n > 30) {
+      showDaysMsg("Enter a number from 1 to 30.", true);
+      return;
+    }
+    db.collection("settings").doc("reminders").set({ daysBefore: n }).then(function () {
+      reminderDays = n;
+      showDaysMsg("Saved. Reminders will show " + n + " days before expiry.", false);
+      renderAll();
+    }).catch(function (err) {
+      showDaysMsg("Could not save. " + err.message, true);
+    });
+  });
 
   function todayStr() {
     var d = new Date();
@@ -148,7 +183,7 @@
         text: "Hi " + card.name + ", this is Star's Cafe. Your free drink is ready! You have 5 stamps. Come and enjoy your free cold coffee or mojito."
       };
     }
-    if (left <= 7) {
+    if (left <= reminderDays) {
       return {
         rank: 3,
         label: "Expires in " + left + (left === 1 ? " day" : " days"),
@@ -556,9 +591,11 @@
       appSection.classList.remove("hidden");
       signOutBtn.classList.remove("hidden");
       renderPicker();
+      startSettings();
       startCards();
     } else {
       if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+      if (settingsUnsub) { settingsUnsub(); settingsUnsub = null; }
       cards = [];
       appSection.classList.add("hidden");
       signOutBtn.classList.add("hidden");

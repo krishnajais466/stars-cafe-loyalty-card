@@ -41,6 +41,10 @@
       <h2>Needs a reminder</h2>
       <p id="reminderEmpty" class="muted">No reminders today.</p>
       <ul id="reminderList" class="reminders"></ul>
+      <label for="reminderDays">Remind how many days before expiry?</label>
+      <input id="reminderDays" type="number" min="1" max="30" value="7">
+      <button class="btn secondary" type="button" id="saveDaysBtn">Save days</button>
+      <p id="daysMsg" class="hidden"></p>
     </section>
 
     <section class="card">
