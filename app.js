@@ -298,6 +298,15 @@
         close.addEventListener("click", function () { onClose(card); });
         row.appendChild(close);
       }
+      var wa = el("a", "btn", "Send on WhatsApp");
+      var r = reminderFor(card);
+      wa.href = waLink(card.phone, r ? r.text : "Hi " + card.name + ", this is Star's Cafe. You have " + card.stamps + " of 5 stamps on your loyalty card. Visit us soon!");
+      wa.target = "_blank";
+      wa.rel = "noopener";
+      row.appendChild(wa);
+      var call = el("a", "btn secondary", "Call");
+      call.href = "tel:+" + card.phone;
+      row.appendChild(call);
       var del = el("button", "btn secondary", "Delete");
       del.type = "button";
       del.addEventListener("click", function () { onDelete(card); });
