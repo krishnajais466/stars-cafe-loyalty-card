@@ -18,6 +18,8 @@ body {
   background: #6b4226;
   color: #fff8ee;
   padding: 20px 0 16px;
+  border-bottom: 3px solid #c89b5a;
+  box-shadow: 0 2px 8px rgba(59, 42, 26, 0.15);
 }
 
 .top h1 {
@@ -33,9 +35,22 @@ body {
 .card {
   background: #fffdf8;
   border: 1px solid #e5d5bd;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 16px;
   margin: 16px 0;
+  box-shadow: 0 2px 12px rgba(107, 66, 38, 0.08);
+  animation: fadeUp 0.45s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
 }
 
 h2 {
@@ -63,6 +78,18 @@ input[type="search"] {
   font-size: 16px;
   background: #ffffff;
   margin: 4px 0 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="text"]:focus,
+input[type="tel"]:focus,
+input[type="password"]:focus,
+input[type="date"]:focus,
+input[type="number"]:focus,
+input[type="search"]:focus {
+  outline: none;
+  border-color: #6b4226;
+  box-shadow: 0 0 0 3px rgba(107, 66, 38, 0.15);
 }
 
 .btn {
@@ -76,6 +103,17 @@ input[type="search"] {
   margin: 4px 4px 4px 0;
   text-decoration: none;
   display: inline-block;
+  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  background: #5a3520;
+  box-shadow: 0 2px 8px rgba(107, 66, 38, 0.25);
+}
+
+.btn.secondary:hover {
+  background: #f6ead6;
+  box-shadow: 0 2px 8px rgba(107, 66, 38, 0.15);
 }
 
 .btn:active {
@@ -110,11 +148,13 @@ input[type="search"] {
   font-weight: 700;
   cursor: pointer;
   padding: 0;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
 .slot.filled {
   background: #6b4226;
   color: #ffffff;
+  animation: pop 0.25s ease;
 }
 
 .slot:active {
@@ -241,6 +281,21 @@ th, td {
 th {
   background: #faf3e7;
   color: #5d3a1a;
+}
+
+tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+  background: #fdf6e9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 footer {
