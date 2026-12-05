@@ -165,6 +165,13 @@
     return null;
   }
 
+  function messageFor(card) {
+    if (card.message) { return card.message; }
+    var r = reminderFor(card);
+    if (r) { return r.text; }
+    return "Hi " + card.name + ", this is Star's Cafe. You have " + card.stamps + " of 5 stamps on your loyalty card. Visit us soon!";
+  }
+
   function renderStampSlots(container, filled, onPick) {
     container.textContent = "";
     for (var i = 1; i <= 5; i++) {
@@ -239,9 +246,10 @@
       head.appendChild(el("span", "badge" + (item.r.rank === 1 ? " warn" : ""), item.r.label));
       row.appendChild(head);
       row.appendChild(el("div", "meta", displayPhone(card.phone) + " | " + card.stamps + " of 5 stamps | Expires " + fmtDate(expiryOf(card))));
-      row.appendChild(el("div", "msg", item.r.text));
+      var msg = messageFor(card);
+      row.appendChild(el("div", "msg", msg));
       var wa = el("a", "btn", "Send on WhatsApp");
-      wa.href = waLink(card.phone, item.r.text);
+      wa.href = waLink(card.phone, msg);
       wa.target = "_blank";
       wa.rel = "noopener";
       row.appendChild(wa);
@@ -299,14 +307,27 @@
         row.appendChild(close);
       }
       var wa = el("a", "btn", "Send on WhatsApp");
-      var r = reminderFor(card);
-      wa.href = waLink(card.phone, r ? r.text : "Hi " + card.name + ", this is Star's Cafe. You have " + card.stamps + " of 5 stamps on your loyalty card. Visit us soon!");
+      wa.href = waLink(card.phone, messageFor(card));
       wa.target = "_blank";
       wa.rel = "noopener";
+      wa.addEventListener("click", function () {
+        var text = msgInput.value;
+        if (text && text !== messageFor(card)) {
+          db.collection("cards").doc(card.id).update({ message: text }).catch(function () {});
+        }
+      });
       row.appendChild(wa);
       var call = el("a", "btn secondary", "Call");
       call.href = "tel:+" + card.phone;
       row.appendChild(call);
+      var msgInput = el("input");
+      msgInput.type = "text";
+      msgInput.value = messageFor(card);
+      msgInput.setAttribute("aria-label", "WhatsApp message for " + card.name);
+      msgInput.addEventListener("input", function () {
+        wa.href = waLink(card.phone, msgInput.value);
+      });
+      row.appendChild(msgInput);
       var del = el("button", "btn secondary", "Delete");
       del.type = "button";
       del.addEventListener("click", function () { onDelete(card); });
