@@ -31,13 +31,6 @@
 
   var cfg = window.FIREBASE_CONFIG;
   var loginUsers = window.LOGIN_USERS || {};
-  var allowedGoogleEmails = window.ALLOWED_GOOGLE_EMAILS || [];
-
-  function isAllowedGoogleEmail(email) {
-    if (!email) { return false; }
-    var lower = String(email).toLowerCase();
-    return allowedGoogleEmails.indexOf(lower) !== -1;
-  }
 
   if (!cfg || !cfg.apiKey) {
     setupMsg.textContent = "Setup needed. The Firebase settings are missing. Ask the owner to add the Firebase values in Vercel and deploy again. See SETUP.md for the steps.";
@@ -454,9 +447,35 @@
     renderCards();
   });
 
+  var LOCK_KEY = "loyaltySigninLock";
+  var MAX_FAILS = 5;
+  var LOCK_MS = 60000;
+
+  function getLock() {
+    try {
+      var raw = localStorage.getItem(LOCK_KEY);
+      if (!raw) { return { fails: 0, until: 0 }; }
+      return JSON.parse(raw);
+    } catch (e) { return { fails: 0, until: 0 }; }
+  }
+
+  function setLock(lock) {
+    try { localStorage.setItem(LOCK_KEY, JSON.stringify(lock)); } catch (e) {}
+  }
+
+  function clearLock() {
+    try { localStorage.removeItem(LOCK_KEY); } catch (e) {}
+  }
+
   signinForm.addEventListener("submit", function (e) {
     e.preventDefault();
     signinError.classList.add("hidden");
+    var lock = getLock();
+    if (lock.until && lock.until > Date.now()) {
+      var wait = Math.ceil((lock.until - Date.now()) / 1000);
+      showSigninError("Too many wrong tries. Wait " + wait + " seconds and try again.");
+      return;
+    }
     var name = $("loginName").value.trim();
     var password = $("loginPassword").value;
     var email = loginUsers[name];
@@ -465,26 +484,22 @@
       return;
     }
     auth.signInWithEmailAndPassword(email, password).then(function () {
+      clearLock();
       signinForm.reset();
     }).catch(function () {
-      showSigninError("Wrong login name or password. Please try again.");
+      var next = getLock();
+      next.fails = (next.fails || 0) + 1;
+      if (next.fails >= MAX_FAILS) {
+        next.until = Date.now() + LOCK_MS;
+        next.fails = 0;
+        setLock(next);
+        showSigninError("Too many wrong tries. Wait 1 minute and try again.");
+      } else {
+        setLock(next);
+        showSigninError("Wrong login name or password. Please try again.");
+      }
     });
   });
-
-  var googleSigninBtn = $("googleSigninBtn");
-  if (googleSigninBtn) {
-    googleSigninBtn.addEventListener("click", function () {
-      signinError.classList.add("hidden");
-      if (allowedGoogleEmails.length === 0) {
-        showSigninError("Google sign-in is not set up yet. Ask the owner to add the allowed emails in Vercel.");
-        return;
-      }
-      var provider = new firebase.auth.GoogleAuthProvider();
-      auth.signInWithPopup(provider).catch(function () {
-        showSigninError("Google sign-in did not work. Please try again.");
-      });
-    });
-  }
 
   signOutBtn.addEventListener("click", function () {
     auth.signOut();
@@ -507,12 +522,6 @@
 
   auth.onAuthStateChanged(function (user) {
     if (user) {
-      var googleLogin = user.providerData.some(function (p) { return p.providerId === "google.com"; });
-      if (googleLogin && !isAllowedGoogleEmail(user.email)) {
-        auth.signOut();
-        showSigninError("This Google account is not allowed. Only owner and staff can sign in.");
-        return;
-      }
       signinSection.classList.add("hidden");
       appSection.classList.remove("hidden");
       signOutBtn.classList.remove("hidden");

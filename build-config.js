@@ -32,24 +32,12 @@ var config = {
   appId: process.env.FIREBASE_APP_ID
 };
 
-var allowedGoogleEmails = (process.env.FIREBASE_ALLOWED_GOOGLE_EMAILS || "").split(",").map(function (s) {
-  return s.trim().toLowerCase();
-}).filter(function (s) {
-  return s.length > 0;
-});
-
-var staffEmail = process.env.FIREBASE_STAFF_EMAIL || process.env.FIREBASE_OWNER_EMAIL;
 var loginUsers = {
-  "Krishna": process.env.FIREBASE_OWNER_EMAIL,
-  "Aashi": staffEmail,
-  "Mahi": staffEmail,
-  "Mahima": staffEmail,
-  "Sonal": staffEmail
+  "Krishna": process.env.FIREBASE_OWNER_EMAIL
 };
 
 var out = "window.FIREBASE_CONFIG = " + JSON.stringify(config, null, 2) + ";\n" +
-  "window.LOGIN_USERS = " + JSON.stringify(loginUsers, null, 2) + ";\n" +
-  "window.ALLOWED_GOOGLE_EMAILS = " + JSON.stringify(allowedGoogleEmails) + ";\n";
+  "window.LOGIN_USERS = " + JSON.stringify(loginUsers, null, 2) + ";\n";
 
 fs.writeFileSync(path.join(__dirname, "firebase-config.js"), out);
 console.log("Wrote firebase-config.js from Vercel env vars.");

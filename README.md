@@ -12,7 +12,7 @@ A staff and owner only tool for Star's Cafe, Nalasopara East. It tracks paper lo
 
 ## What it does
 
-- Sign in gate before anything else. Sign in uses Firebase Auth. Each person signs in with their own login name and a password: Krishna uses the owner password, and Aashi, Mahi, Mahima and Sonal use the shared staff password. There is also a Sign in with Google button, which checks the Google email automatically against the allowed list.
+- Sign in gate before anything else. Sign in uses Firebase Auth. Only the login name Krishna works, with the owner password. There is no Google sign-in. After 5 wrong tries the sign-in locks for 1 minute.
 - Add a card with customer name, phone number, card date, and 5 tappable stamp slots. A card only saves after the consent box is ticked.
 - 1 stamp per day only. A second stamp on the same day is blocked with a clear message.
 - At 5 stamps, mark the free drink claimed. Claiming starts a new card, with stamps reset to 0 and the card date set to today.
